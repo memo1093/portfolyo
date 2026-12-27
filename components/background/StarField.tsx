@@ -93,12 +93,14 @@ export function StarField() {
     };
 
     const frame = () => {
+      raf = requestAnimationFrame(frame);
+      // 3D mod açıkken bu tuval görünmez; işlemciyi oyuna bırak.
+      if (document.documentElement.dataset.game === "on") return;
       const y = window.scrollY;
       const delta = Math.abs(y - lastScroll);
       lastScroll = y;
       boost += (Math.min(delta / 90, 1) - boost) * 0.1;
       draw(0.0007 + boost * 0.024);
-      raf = requestAnimationFrame(frame);
     };
 
     resize();

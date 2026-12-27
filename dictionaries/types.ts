@@ -1,4 +1,5 @@
 import type { SkillGroupId } from "@/data/profile";
+import type { GameStrings } from "@/game/types";
 
 export interface ExperienceEntry {
   id: string;
@@ -114,6 +115,8 @@ export interface Dictionary {
     certificatesTitle: string;
     closing: string;
   };
+  /** 3D keşif modu. */
+  game: GameStrings;
   notFound: {
     title: string;
     text: string;

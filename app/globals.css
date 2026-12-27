@@ -252,3 +252,23 @@ section[id] {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ------------------------------- 3D keşif modu ------------------------------ */
+
+/* Yatay tutulan telefon gibi alçak ekranlar */
+@custom-variant short (@media (max-height: 500px));
+/* Alçak dizüstü ekranları: ana sayfadaki 3D düğmesi görselin içine alınır */
+@custom-variant low (@media (max-height: 880px));
+
+html[data-game] {
+  overflow: hidden;
+}
+/* Belirme sürerken site hâlâ görünür: kaydırma çubuğu kalkınca yana sıçramasın. */
+html[data-game="entering"] {
+  scrollbar-gutter: stable;
+}
+/* Klasik sayfa düzenini (ve kaydırma konumunu) korur ama çizilmez: blur ve
+   animasyonlar oyunun altında GPU harcamasın. */
+html[data-game="on"] body > :not([data-game-root], nextjs-portal) {
+  visibility: hidden;
+}

@@ -121,6 +121,16 @@ export const experienceTech: Record<string, string[]> = {
   tesodev: ["React", "TypeScript", "Redux Toolkit"],
 };
 
+/**
+ * Deneyim süreleri ("YYYY-MM"); `end: null` = hâlâ sürüyor.
+ * 3D modda solucan deliklerinin zaman çizgisi ve "katedilen ışık yılı" buradan hesaplanır.
+ */
+export const experienceSpan: Record<string, { start: string; end: string | null }> = {
+  pazarama: { start: "2023-09", end: null },
+  hepsiburada: { start: "2020-10", end: "2023-09" },
+  tesodev: { start: "2020-09", end: "2026-06" },
+};
+
 /* ------------------------------- Projeler ------------------------------- */
 
 export type PlanetVariant =
