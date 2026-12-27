@@ -3,11 +3,14 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Nebula } from "@/components/background/Nebula";
 import { StarField } from "@/components/background/StarField";
+import { GameProvider } from "@/components/game/GameProvider";
+import { GameRoot } from "@/components/game/GameRoot";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Providers } from "@/components/layout/Providers";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { getDictionary } from "@/dictionaries";
+import { buildGameContent } from "@/game/content";
 import { hasLocale, localeMeta, locales } from "@/lib/i18n";
 import { languageAlternates, localePath, siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -92,20 +95,28 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         </noscript>
 
         <Providers>
-          <a
-            href="#main"
-            className="focus-ring fixed top-3 left-3 z-[100] -translate-y-20 rounded-full bg-neon px-4 py-2 text-sm font-semibold text-void transition-transform focus:translate-y-0"
-          >
-            {dict.a11y.skipToContent}
-          </a>
+          <GameProvider content={buildGameContent(dict, lang)}>
+            <a
+              href="#main"
+              className="focus-ring fixed top-3 left-3 z-[100] -translate-y-20 rounded-full bg-neon px-4 py-2 text-sm font-semibold text-void transition-transform focus:translate-y-0"
+            >
+              {dict.a11y.skipToContent}
+            </a>
 
-          <Nebula />
-          <StarField />
-          <ScrollProgress label={dict.a11y.missionProgress} />
-          <Navbar lang={lang} dict={dict} />
+            <Nebula />
+            <StarField />
+            <ScrollProgress label={dict.a11y.missionProgress} />
+            <Navbar lang={lang} dict={dict} />
 
-          <main id="main">{children}</main>
-          <Footer dict={dict.footer} />
+            {/* Odaklanabilir: "içeriğe geç" ve 3D moddan çıkış odağı buraya taşıyabilir */}
+            <main id="main" tabIndex={-1} className="outline-none">
+              {children}
+            </main>
+            <Footer dict={dict.footer} />
+
+            {/* body'nin doğrudan çocuğu kalmalı: açıkken kardeşlerini `inert` yapar */}
+            <GameRoot />
+          </GameProvider>
         </Providers>
       </body>
     </html>

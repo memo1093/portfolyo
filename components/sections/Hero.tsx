@@ -1,5 +1,6 @@
 import { profile } from "@/data/profile";
 import type { Dictionary } from "@/dictionaries/types";
+import { GameToggle } from "@/components/game/GameToggle";
 import { CvDownload } from "@/components/ui/CvDownload";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Locale } from "@/lib/i18n";
@@ -111,8 +112,17 @@ export function Hero({ dict, lang, cv }: HeroProps) {
           </Reveal>
         </div>
 
-        <div className="order-1 lg:order-2">
+        <div className="relative order-1 lg:order-2 lg:low:self-start">
           <HeroVisual />
+          {/* 3D mod: görselin hemen altında, telefonda da ilk ekranda kalır. Alçak dizüstü
+              ekranlarında sütun yukarı hizalanır, düğme akıştan çıkıp görselin altına asılır;
+              böylece katlamanın üstünde kalır. */}
+          <Reveal
+            delay={0.35}
+            className="z-10 mt-6 flex justify-center px-2 lg:low:absolute lg:low:inset-x-0 lg:low:top-full lg:low:mt-3"
+          >
+            <GameToggle variant="hero" />
+          </Reveal>
         </div>
       </div>
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { GameToggle } from "@/components/game/GameToggle";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { sections } from "@/data/profile";
 import type { Dictionary } from "@/dictionaries/types";
@@ -41,7 +42,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
       <div
-        className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full px-4 py-2.5 transition-all duration-500 ${
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full px-4 py-2.5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ${
           scrolled || open ? "glass" : "border border-transparent"
         }`}
       >
@@ -85,6 +86,9 @@ export function Navbar({ lang, dict }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div className="hidden sm:block">
+            <GameToggle variant="nav" />
+          </div>
           <LanguageSwitcher current={lang} label={dict.a11y.switchLanguage} />
           <button
             type="button"
@@ -150,6 +154,9 @@ export function Navbar({ lang, dict }: NavbarProps) {
                 </motion.li>
               ))}
             </ul>
+            <div className="mt-1 border-t border-white/10 pt-1">
+              <GameToggle variant="menu" onEnter={() => setOpen(false)} />
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
