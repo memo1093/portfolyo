@@ -260,6 +260,50 @@ section[id] {
 /* Alçak dizüstü ekranları: ana sayfadaki 3D düğmesi görselin içine alınır */
 @custom-variant low (@media (max-height: 880px));
 
+/* Sahne: 3D katmanın içindeki her şey. HUD kırılımları pencereye değil sahneye
+   bakar (g* varyantları), böylece sahne döndürüldüğünde de doğru yerleşir. */
+@custom-variant gsm (@container game (min-width: 40rem));
+@custom-variant gmd (@container game (min-width: 48rem));
+@custom-variant glg (@container game (min-width: 64rem));
+@custom-variant gxl (@container game (min-width: 80rem));
+@custom-variant gmax-sm (@container game (max-width: 39.99rem));
+@custom-variant gmax-md (@container game (max-width: 47.99rem));
+@custom-variant gshort (@container game (max-height: 500px));
+@custom-variant gland (@container game (orientation: landscape));
+
+.game-stage {
+  position: absolute;
+  inset: 0;
+  container: game / size;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* Dikey tutulan telefon: sahne çeyrek tur döner ve yatay çizilir; telefonu sola
+   yatıran kullanıcı oyunu düz görür. Sorgu components/game/session.ts içindeki
+   ROTATED ile aynı olmalı. Ekranın sağ kenarı sahnenin üstü olur, çentik payları
+   da buna göre kayar. */
+@media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) {
+  .game-stage {
+    inset: 0 auto auto 0;
+    width: 100dvh;
+    height: 100dvw;
+    transform-origin: 0 0;
+    transform: translateX(100dvw) rotate(90deg);
+    --safe-top: env(safe-area-inset-right, 0px);
+    --safe-right: env(safe-area-inset-bottom, 0px);
+    --safe-bottom: env(safe-area-inset-left, 0px);
+    --safe-left: env(safe-area-inset-top, 0px);
+  }
+  /* Tarayıcı kaydırma hareketini ekran eksenlerinde yorumlar; döndürülmüş sahnede
+     panelleri GameOverlay'deki parmak takibi kaydırır. */
+  .game-stage .touch-pan-y {
+    touch-action: none;
+  }
+}
+
 html[data-game] {
   overflow: hidden;
 }

@@ -48,7 +48,7 @@ export function ControlsTable({ touch }: { touch: boolean }) {
   ];
 
   return (
-    <dl className="grid gap-x-8 gap-y-2 text-left sm:grid-cols-2">
+    <dl className="grid gap-x-8 gap-y-2 text-left gsm:grid-cols-2">
       {rows.map(({ keys, label }) => (
         <div key={label} className="flex items-center justify-between gap-4">
           <dt className="flex shrink-0 gap-1">

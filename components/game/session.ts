@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { GameContent, GameHandle, GameStore, HudState, WorldDef } from "@/game/types";
+import { ROTATED } from "./entry";
 
 export interface GameSession {
   store: GameStore;
@@ -77,9 +78,6 @@ export function useTransient<T>(select: (state: HudState) => T | null, ms: numbe
   return value;
 }
 
-/** Tailwind `md` altı: ayrıntı kartı alttan açılan sayfaya döner. */
-export const NARROW = "(max-width: 767px)";
-
 export function useMedia(query: string): boolean {
   return useSyncExternalStore(
     (onChange) => {
@@ -90,6 +88,15 @@ export function useMedia(query: string): boolean {
     () => window.matchMedia(query).matches,
     () => false,
   );
+}
+
+/** Sahne `gmd` altında mı: ayrıntı kartı alttan açılan sayfaya döner. */
+export function useNarrow(): boolean {
+  const rotated = useMedia(ROTATED);
+  const narrowWidth = useMedia("(max-width: 767px)");
+  const narrowHeight = useMedia("(max-height: 767px)");
+  // Döndürülmüş sahnenin genişliği pencerenin yüksekliğidir.
+  return rotated ? narrowHeight : narrowWidth;
 }
 
 /** Motor `touch` bilgisini yazana kadar kabuk kendi tahminini kullanır. */

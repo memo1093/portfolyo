@@ -37,11 +37,11 @@ function ZoneTitle() {
   const zone = useHud((s) => world.zones[s.zone]);
   return (
     <div className={`min-w-0 ${legible}`}>
-      <p className={`${eyebrow} text-neon short:hidden`}>{content.strings.hud.zone}</p>
-      <p className="mt-1 truncate font-display text-base font-bold sm:text-xl short:mt-0 short:text-base">
+      <p className={`${eyebrow} text-neon gshort:hidden`}>{content.strings.hud.zone}</p>
+      <p className="mt-1 truncate font-display text-base font-bold gsm:text-xl gshort:mt-0 gshort:text-base">
         {zone.name}
       </p>
-      <p className="mt-0.5 hidden text-xs text-muted sm:block short:hidden">{zone.caption}</p>
+      <p className="mt-0.5 hidden text-xs text-muted gsm:block gshort:hidden">{zone.caption}</p>
     </div>
   );
 }
@@ -95,7 +95,7 @@ function BarButton({
       className={`focus-ring glass bg-deep/70! pointer-events-auto flex h-10 min-w-10 cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-full px-2.5 text-xs font-semibold transition-colors hover:bg-deep/95! ${className}`}
     >
       <Icon name={icon} className="h-4.5 w-4.5" />
-      {wide && <span className="hidden pr-1 md:inline">{label}</span>}
+      {wide && <span className="hidden pr-1 gmd:inline">{label}</span>}
     </button>
   );
 }
@@ -105,7 +105,7 @@ function TopButtons() {
   const touch = useHud((s) => s.touch);
   const { hud, controls } = content.strings;
   return (
-    <div className="flex shrink-0 gap-1.5 sm:gap-2">
+    <div className="flex shrink-0 gap-1.5 gsm:gap-2">
       <BarButton
         icon="pause"
         label={controls.pause}
@@ -116,7 +116,7 @@ function TopButtons() {
       <BarButton icon="help" label={hud.help} shortcuts="H"
         instant
         // Dar telefonda bölge adına yer kalsın; bu düğme duraklatma menüsünde de var.
-        className={touch ? "max-sm:hidden" : ""}
+        className={touch ? "gmax-sm:hidden" : ""}
         onPress={openHelp}
       />
       <BarButton
@@ -144,7 +144,7 @@ function TopButtons() {
           icon={fullscreen.active ? "shrink" : "expand"}
           label={fullscreen.active ? hud.exitFullscreen : hud.fullscreen}
           onPress={fullscreen.toggle}
-          className={touch ? "max-sm:hidden" : ""}
+          className={touch ? "gmax-sm:hidden" : ""}
         />
       )}
       <BarButton icon="exit" label={hud.exit} onPress={exit} wide />
@@ -172,7 +172,7 @@ function SpeedGauge() {
   });
 
   return (
-    <div className={`w-32 sm:w-56 short:w-32 ${legible}`}>
+    <div className={`w-32 gsm:w-56 gshort:w-32 ${legible}`}>
       <p className="flex items-baseline justify-between">
         <span className={`${eyebrow} text-muted`}>{hud.speed}</span>
         <span className={`font-mono text-sm tabular-nums ${hot ? "text-plasma" : "text-ink"}`}>
@@ -220,7 +220,7 @@ const inGravity = (s: HudState) => isFreeFlight(s) && s.gravity > 0 && s.gravity
 function CompactGauge() {
   const pulled = useHud(inGravity);
   return (
-    <div className="w-32 sm:w-56 short:w-32">
+    <div className="w-32 gsm:w-56 gshort:w-32">
       <SpeedGauge />
       {pulled && (
         <div className="mt-1.5">
@@ -247,7 +247,7 @@ function NearestReadout() {
   if (!name) return null;
   return (
     // Gösterge genişliğinde tutulur; uzun isim ortadaki ışık hızı istemine taşmasın.
-    <p className={`mb-3 flex w-56 xl:w-72 gap-1.5 text-xs text-muted ${legible}`}>
+    <p className={`mb-3 flex w-56 gxl:w-72 gap-1.5 text-xs text-muted ${legible}`}>
       <span className="shrink-0">{content.strings.hud.nearest}:</span>
       <span className="truncate text-ink">{name}</span>
       <span className="ml-auto shrink-0 font-mono tabular-nums">{distance.toLocaleString(content.lang)}</span>
@@ -260,7 +260,7 @@ function DesktopGauge() {
   return (
     <>
       {pulled ? (
-        <div className="mb-3 w-56 xl:w-72">
+        <div className="mb-3 w-56 gxl:w-72">
           <GravityReadout />
         </div>
       ) : (
@@ -351,7 +351,7 @@ function HintNotice({ busy }: { busy: boolean }) {
           <motion.div
             key={kind}
             {...pop}
-            className="glass rounded-2xl bg-deep/88! px-4 py-2 text-xs text-ink lg:max-w-120 xl:max-w-160"
+            className="glass rounded-2xl bg-deep/88! px-4 py-2 text-xs text-ink glg:max-w-120 gxl:max-w-160"
           >
             {kind === "gravity" ? (
               touch ? hud.gravityHintTouch : hud.gravityHint
@@ -453,13 +453,13 @@ function BottomNotices() {
   // Dokunmatik değilse: geniş ekranda altta, orta genişlikte sol alttaki göstergenin
   // üstünde, dar pencerede alttan açılan sayfanın üstünde durur.
   const place = touch
-    ? "bottom-[calc(env(safe-area-inset-bottom)+15.5rem)] short:bottom-4 short:px-52"
-    : `md:bottom-28 lg:bottom-8 ${
+    ? "bottom-[calc(var(--safe-bottom)+15.5rem)] gshort:bottom-4 gshort:px-52"
+    : `gmd:bottom-28 glg:bottom-8 ${
         !sheet
           ? "bottom-8"
           : ready
-            ? "bottom-[calc(26svh+1.5rem)]"
-            : "bottom-[calc(30svh+1.5rem)]"
+            ? "bottom-[calc(26cqh+1.5rem)]"
+            : "bottom-[calc(30cqh+1.5rem)]"
       }`;
 
   return (
@@ -476,14 +476,14 @@ function BottomNotices() {
             key="prompt"
             {...pop}
             // Dokunmatikte asıl çağrı düğmenin kendisi; kart roketi örtmesin diye küçük tutulur.
-            className={`glass rounded-3xl bg-deep/88! shadow-[0_0_40px_-8px_rgba(56,189,248,0.6)]! short:px-4 short:py-2 ${
+            className={`glass rounded-3xl bg-deep/88! shadow-[0_0_40px_-8px_rgba(56,189,248,0.6)]! gshort:px-4 gshort:py-2 ${
               touch ? "px-4 py-2" : "px-6 py-3"
             }`}
           >
             <p
               aria-hidden
-              className={`font-display font-semibold short:text-sm ${
-                touch ? "text-sm" : "text-base sm:text-lg"
+              className={`font-display font-semibold gshort:text-sm ${
+                touch ? "text-sm" : "text-base gsm:text-lg"
               }`}
             >
               {prompt}
@@ -531,7 +531,7 @@ function WormholeProgress() {
         initial={{ opacity: 0, scale: 1.25 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-3xl border border-plasma/50 bg-void/80 px-6 py-3 font-display text-xl font-bold text-ink shadow-[0_0_60px_-8px_rgba(244,114,182,0.7)] sm:text-3xl short:text-lg"
+        className="rounded-3xl border border-plasma/50 bg-void/80 px-6 py-3 font-display text-xl font-bold text-ink shadow-[0_0_60px_-8px_rgba(244,114,182,0.7)] gsm:text-3xl gshort:text-lg"
       >
         {fmt(text.capture, { company: wormhole.company })}
       </motion.p>
@@ -539,7 +539,7 @@ function WormholeProgress() {
   }
   if (wormhole.stage === "enter") {
     return (
-      <p className={`font-display text-xl font-semibold sm:text-2xl ${legible}`}>
+      <p className={`font-display text-xl font-semibold gsm:text-2xl ${legible}`}>
         {fmt(text.entering, { company: wormhole.company })}
       </p>
     );
@@ -550,10 +550,10 @@ function WormholeProgress() {
   });
   return (
     <div className={legible}>
-      <p className="font-display text-6xl font-bold tabular-nums sm:text-8xl short:text-5xl">
+      <p className="font-display text-6xl font-bold tabular-nums gsm:text-8xl gshort:text-5xl">
         {travelled}
       </p>
-      <p className="mt-1 text-base text-ink sm:text-lg">{text.unit}</p>
+      <p className="mt-1 text-base text-ink gsm:text-lg">{text.unit}</p>
       <p className="mt-3 font-mono text-sm tracking-[0.12em] text-neon">
         {wormhole.fromYear} → {wormhole.toYear}
       </p>
@@ -565,7 +565,7 @@ function WormholeFinale({ wormhole }: { wormhole: WormholeState }) {
   const { wormhole: text } = useSession().content.strings;
   return (
     <motion.div {...pop} className={legible}>
-      <p className="font-display text-2xl font-bold sm:text-4xl">
+      <p className="font-display text-2xl font-bold gsm:text-4xl">
         {fmt(text.traveled, { n: wormhole.years })}
       </p>
       <p className="mt-2 font-mono text-sm tracking-[0.12em] text-neon">
@@ -585,7 +585,7 @@ function Notices({ finale }: { finale: WormholeState | null }) {
   const traveling = useHud((s) => s.wormhole !== null && s.wormhole.stage !== "exit");
 
   return (
-    <div className="absolute inset-x-0 top-[20%] flex flex-col items-center gap-4 px-5 text-center md:top-[13%] short:top-[18%]">
+    <div className="absolute inset-x-0 top-[20%] flex flex-col items-center gap-4 px-5 text-center gmd:top-[13%] gshort:top-[18%]">
       <div role="status">
         <AnimatePresence>
           {outOfBounds && (
@@ -605,7 +605,7 @@ function Notices({ finale }: { finale: WormholeState | null }) {
               key={arrival.at}
               {...pop}
               // Sahnedeki gövde adlarının üzerine düşebilir; koyu zemin ikisini ayırır.
-              className="rounded-full border border-white/10 bg-void/80 px-5 py-2 font-display text-base font-bold sm:text-xl"
+              className="rounded-full border border-white/10 bg-void/80 px-5 py-2 font-display text-base font-bold gsm:text-xl"
             >
               {fmt(warp.arrived, { zone: world.zones[arrival.zone].name })}
             </motion.p>
@@ -641,11 +641,11 @@ export function GameHud({ inert }: GameHudProps) {
 
   return (
     <div inert={inert} className="pointer-events-none absolute inset-0 z-10">
-      <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 pt-[max(0.75rem,env(safe-area-inset-top))] pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] sm:pt-[max(1.25rem,env(safe-area-inset-top))] sm:pr-6 sm:pl-6 short:pt-[max(0.5rem,env(safe-area-inset-top))]">
+      <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 pt-[max(0.75rem,var(--safe-top))] pr-[max(0.75rem,var(--safe-right))] pl-[max(1rem,var(--safe-left))] gsm:pt-[max(1.25rem,var(--safe-top))] gsm:pr-6 gsm:pl-6 gshort:pt-[max(0.5rem,var(--safe-top))]">
         <div className="min-w-0">
           <ZoneTitle />
           {touch && (
-            <div className="mt-2 short:mt-1">
+            <div className="mt-2 gshort:mt-1">
               <CompactGauge />
             </div>
           )}
@@ -654,12 +654,12 @@ export function GameHud({ inert }: GameHudProps) {
       </div>
 
       {!touch && (
-        <div className="absolute bottom-7 left-6 max-md:hidden">
+        <div className="absolute bottom-7 left-6 gmax-md:hidden">
           <DesktopGauge />
         </div>
       )}
       {!touch && (
-        <div className="absolute top-20 left-4 sm:top-24 sm:left-6 md:hidden">
+        <div className="absolute top-20 left-4 gsm:top-24 gsm:left-6 gmd:hidden">
           <CompactGauge />
         </div>
       )}

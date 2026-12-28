@@ -18,6 +18,8 @@ import {
   ENTER_SECONDS,
   prefersReducedMotion,
   RETURN_MS,
+  ROTATED,
+  toStage,
 } from "./entry";
 import { GameHud } from "./GameHud";
 import { GameLoader } from "./GameLoader";
@@ -40,6 +42,7 @@ export function GameOverlay() {
   /** Yardım nereden açıldıysa kapanınca oraya dönülür: uçuş ya da duraklatma menüsü. */
   const [help, setHelp] = useState<{ resume: boolean } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const guardPausedUntil = useRef(0);
   const fullscreen = useFullscreen(rootRef);
@@ -86,6 +89,41 @@ export function GameOverlay() {
       leaveFullscreen();
       window.scrollTo({ top: scrollY, behavior: "instant" });
       onLeave();
+    };
+  }, []);
+
+  // Döndürülmüş sahnede (dikey telefon) tarayıcının kendi kaydırması çalışmaz:
+  // hareketi ekran eksenlerinde arar, panel ise sahne ekseninde kayar. Parmak burada izlenir.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    let drag: { id: number; scroller: HTMLElement; x: number; y: number } | null = null;
+    const down = (e: PointerEvent) => {
+      if (drag || e.pointerType === "mouse" || !window.matchMedia(ROTATED).matches) return;
+      const scroller = e.target instanceof Element ? e.target.closest(".touch-pan-y") : null;
+      if (scroller instanceof HTMLElement) {
+        drag = { id: e.pointerId, scroller, x: e.clientX, y: e.clientY };
+      }
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerId !== drag?.id) return;
+      const [, dy] = toStage(e.clientX - drag.x, e.clientY - drag.y);
+      drag.scroller.scrollTop -= dy;
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+    };
+    const up = (e: PointerEvent) => {
+      if (e.pointerId === drag?.id) drag = null;
+    };
+    stage.addEventListener("pointerdown", down);
+    stage.addEventListener("pointermove", move);
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", up);
+    return () => {
+      stage.removeEventListener("pointerdown", down);
+      stage.removeEventListener("pointermove", move);
+      stage.removeEventListener("pointerup", up);
+      stage.removeEventListener("pointercancel", up);
     };
   }, []);
 
@@ -338,36 +376,39 @@ export function GameOverlay() {
         }}
         className="fixed inset-0 z-[200] touch-none overflow-hidden overscroll-none bg-void text-ink outline-none select-none"
       >
-        <div ref={containerRef} className="absolute inset-0 isolate" />
+        {/* Sahne: dikey telefonda çeyrek tur döner (globals.css `.game-stage`). */}
+        <div ref={stageRef} className="game-stage">
+          <div ref={containerRef} className="absolute inset-0 isolate" />
 
-        {flying && <GameHud inert={phase === "paused"} />}
-        {phase === "paused" && !help && <PauseMenu onResume={resume} />}
-        {flying && help && <HelpDialog onClose={closeHelp} />}
+          {flying && <GameHud inert={phase === "paused"} />}
+          {phase === "paused" && !help && <PauseMenu onResume={resume} />}
+          {flying && help && <HelpDialog onClose={closeHelp} />}
 
-        <AnimatePresence>
-          {(phase === "loading" || phase === "ready") && (
-            <GameLoader key="loader" origin={origin} />
-          )}
-        </AnimatePresence>
+          <AnimatePresence>
+            {(phase === "loading" || phase === "ready") && (
+              <GameLoader key="loader" origin={origin} />
+            )}
+          </AnimatePresence>
 
-        {phase === "error" && (
-          <div
-            role="alert"
-            className="absolute inset-0 z-40 grid place-content-center justify-items-center gap-6 bg-void p-6 text-center"
-          >
-            <p className="max-w-md font-display text-lg leading-relaxed">
-              {strings.loading.error}
-            </p>
-            <button
-              type="button"
-              autoFocus
-              onClick={exit}
-              className="focus-ring cursor-pointer rounded-full bg-gradient-to-r from-neon to-aurora px-7 py-3.5 text-sm font-semibold text-void"
+          {phase === "error" && (
+            <div
+              role="alert"
+              className="absolute inset-0 z-40 grid place-content-center justify-items-center gap-6 bg-void p-6 text-center"
             >
-              {strings.toggle.exit}
-            </button>
-          </div>
-        )}
+              <p className="max-w-md font-display text-lg leading-relaxed">
+                {strings.loading.error}
+              </p>
+              <button
+                type="button"
+                autoFocus
+                onClick={exit}
+                className="focus-ring cursor-pointer rounded-full bg-gradient-to-r from-neon to-aurora px-7 py-3.5 text-sm font-semibold text-void"
+              >
+                {strings.toggle.exit}
+              </button>
+            </div>
+          )}
+        </div>
       </motion.div>
     </GameSessionProvider>
   );

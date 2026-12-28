@@ -23,6 +23,11 @@ const subscribe = (onChange: () => void) => {
 /** Katman kapanırken çağrılır. */
 export function leaveFullscreen() {
   keyboard()?.unlock?.();
+  try {
+    window.screen.orientation?.unlock?.();
+  } catch {
+    // Kilit yoksa bazı tarayıcılar hata fırlatır.
+  }
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 
