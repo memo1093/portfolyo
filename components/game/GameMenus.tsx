@@ -32,7 +32,7 @@ function Dialog({ title, wide = false, children }: DialogProps) {
         role="dialog"
         aria-modal
         aria-labelledby={titleId}
-        className={`glass w-full rounded-3xl bg-deep/90! p-6 short:p-4 ${wide ? "max-w-xl" : "max-w-xs short:max-w-xl"}`}
+        className={`glass w-full rounded-3xl bg-deep/90! p-6 gshort:p-4 ${wide ? "max-w-xl" : "max-w-xs gshort:max-w-xl"}`}
       >
         <h2 id={titleId} className="font-display text-xl font-bold">
           {title}
@@ -72,7 +72,7 @@ export function PauseMenu({ onResume }: { onResume: () => void }) {
 
   return (
     <Dialog title={hud.paused}>
-      <div className="mt-5 grid gap-2.5 short:mt-3 short:grid-cols-2">
+      <div className="mt-5 grid gap-2.5 gshort:mt-3 gshort:grid-cols-2">
         <MenuButton primary onClick={onResume}>
           {hud.resume}
         </MenuButton>
@@ -88,7 +88,7 @@ export function PauseMenu({ onResume }: { onResume: () => void }) {
         <MenuButton onClick={exit}>{hud.exit}</MenuButton>
       </div>
       {/* Uçuşta Tab motora ait; klavye kullanıcısı bağlantılara buradan ulaşır. */}
-      <div className="mt-5 border-t border-white/10 pt-4 short:mt-3 short:pt-3">
+      <div className="mt-5 border-t border-white/10 pt-4 gshort:mt-3 gshort:pt-3">
         <p className="mb-3 text-xs text-muted">{hud.contact}</p>
         <ContactLinks contact={content.contact} />
       </div>
@@ -101,7 +101,7 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
   const touch = useTouchHint();
   return (
     <Dialog title={controls.title} wide>
-      <div className="mt-5 grid gap-5 short:mt-3 short:gap-3">
+      <div className="mt-5 grid gap-5 gshort:mt-3 gshort:gap-3">
         <ControlsTable touch={touch} />
         {!touch && (
           <p className="rounded-2xl border border-ember/40 bg-ember/10 p-3.5 text-xs leading-relaxed text-ink">

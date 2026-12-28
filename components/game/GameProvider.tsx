@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { GameContent } from "@/game/types";
-import { closeAudioContext, openAudioContext } from "./entry";
+import { closeAudioContext, lockLandscape, openAudioContext, toStage } from "./entry";
 import { readMuted } from "./preferences";
 
 interface GameContextValue {
@@ -62,11 +62,14 @@ export function GameProvider({ content, children }: GameProviderProps) {
   const enter = (opener?: HTMLElement) => {
     openerRef.current = opener ?? null;
     if (!audioContextRef.current && !readMuted()) audioContextRef.current = openAudioContext();
+    lockLandscape();
     const rect = opener?.getBoundingClientRect();
-    setOrigin({
-      x: rect ? rect.left + rect.width / 2 - window.innerWidth / 2 : 0,
-      y: rect ? rect.top + rect.height / 2 - window.innerHeight / 2 : 0,
-    });
+    // Yükleme ekranı sahnenin içindedir; sahne döndürülmüşse fark da onun eksenlerine çevrilir.
+    const [x, y] = toStage(
+      rect ? rect.left + rect.width / 2 - window.innerWidth / 2 : 0,
+      rect ? rect.top + rect.height / 2 - window.innerHeight / 2 : 0,
+    );
+    setOrigin({ x, y });
     if (!hasEntry.current) {
       // Next'in sarmaladığı pushState atlanır: `#skills` gibi bir kayıttan girilirse
       // yönlendirici tanımadığı durumu görüp "İleri"de sayfayı yeniler; `null` durumu yok sayar.

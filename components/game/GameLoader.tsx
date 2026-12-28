@@ -23,7 +23,7 @@ export function GameLoader({ origin }: GameLoaderProps) {
   return (
     <motion.div
       exit={{ opacity: 0, transition: { duration: LEAVE_LOADER_SECONDS, ease: "easeInOut" } }}
-      className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-6 bg-void bg-[radial-gradient(ellipse_at_50%_45%,rgba(56,189,248,0.12),transparent_60%)] short:gap-3"
+      className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-6 bg-void bg-[radial-gradient(ellipse_at_50%_45%,rgba(56,189,248,0.12),transparent_60%)] gshort:gap-3"
     >
       <motion.div
         initial={{ x: origin.x, y: origin.y, scale: 0.12 }}
@@ -32,7 +32,7 @@ export function GameLoader({ origin }: GameLoaderProps) {
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="w-full"
       >
-        <RocketWireframe store={store} className="h-[46svh] max-h-112 w-full short:h-[60svh]" />
+        <RocketWireframe store={store} className="h-[46cqh] max-h-112 w-full gshort:h-[60cqh]" />
       </motion.div>
 
       <p role="status" className="sr-only">

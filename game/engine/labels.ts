@@ -124,7 +124,7 @@ export const createLabels: CreateLabels = ({ container, world, content, store })
     element.append(
       el(
         "span",
-        "max-w-36 truncate font-display text-[13px] leading-tight font-semibold text-ink sm:max-w-64 sm:text-sm",
+        "max-w-36 truncate font-display text-[13px] leading-tight font-semibold text-ink gsm:max-w-64 gsm:text-sm",
         body.name,
       ),
     );
@@ -132,7 +132,7 @@ export const createLabels: CreateLabels = ({ container, world, content, store })
       element.append(
         el(
           "span",
-          "mt-0.5 max-w-36 truncate font-mono text-[10px] leading-tight tracking-[0.14em] text-muted uppercase sm:max-w-64",
+          "mt-0.5 max-w-36 truncate font-mono text-[10px] leading-tight tracking-[0.14em] text-muted uppercase gsm:max-w-64",
           body.subtitle,
         ),
       );
@@ -206,7 +206,7 @@ export const createLabels: CreateLabels = ({ container, world, content, store })
       arrow,
       el(
         "span",
-        "max-w-32 truncate font-mono text-[10px] leading-tight tracking-[0.18em] uppercase group-data-[target=true]:font-semibold sm:max-w-56",
+        "max-w-32 truncate font-mono text-[10px] leading-tight tracking-[0.18em] uppercase group-data-[target=true]:font-semibold gsm:max-w-56",
         zone.name,
       ),
       distance,

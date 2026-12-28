@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { Icon, type IconName } from "./icons";
+import { toStage } from "./entry";
 import { isFreeFlight, useHud, useOrbitLock, useSession, useTap } from "./session";
 
 const STICK_RANGE = 44;
@@ -23,8 +24,11 @@ function Joystick() {
 
   const track = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const dx = (e.clientX - rect.left - rect.width / 2) / STICK_RANGE;
-    const dy = (e.clientY - rect.top - rect.height / 2) / STICK_RANGE;
+    // Olay konumu ekran eksenlerindedir; sahne dikey telefonda döndürülmüş olabilir.
+    const [dx, dy] = toStage(
+      (e.clientX - rect.left - rect.width / 2) / STICK_RANGE,
+      (e.clientY - rect.top - rect.height / 2) / STICK_RANGE,
+    );
     const length = Math.hypot(dx, dy);
     if (length < DEAD_ZONE) steer(0, 0);
     else steer(dx / Math.max(1, length), dy / Math.max(1, length));
@@ -52,7 +56,7 @@ function Joystick() {
       onPointerUp={release}
       onPointerCancel={release}
       onLostPointerCapture={release}
-      className="pointer-events-auto relative grid h-34 w-34 touch-none place-items-center rounded-full border border-neon/30 bg-deep/70 short:h-30 short:w-30"
+      className="pointer-events-auto relative grid h-34 w-34 touch-none place-items-center rounded-full border border-neon/30 bg-deep/70 gshort:h-30 gshort:w-30"
     >
       <span aria-hidden className="absolute inset-5 rounded-full border border-dashed border-white/15" />
       <span
@@ -95,7 +99,7 @@ function HoldButton({ icon, label, onHold, className = "" }: HoldButtonProps) {
       onPointerUp={release}
       onPointerCancel={release}
       onLostPointerCapture={release}
-      className={`pointer-events-auto grid h-15 w-15 touch-none place-items-center rounded-full border bg-deep/70 active:scale-95 short:h-14 short:w-14 ${className}`}
+      className={`pointer-events-auto grid h-15 w-15 touch-none place-items-center rounded-full border bg-deep/70 active:scale-95 gshort:h-14 gshort:w-14 ${className}`}
     >
       <Icon name={icon} className="h-6 w-6" />
     </button>
@@ -176,15 +180,15 @@ export function TouchControls() {
   return (
     <div
       onContextMenu={(e) => e.preventDefault()}
-      className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.25rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] [-webkit-touch-callout:none] short:pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 pr-[max(1rem,var(--safe-right))] pb-[max(1.25rem,var(--safe-bottom))] pl-[max(1rem,var(--safe-left))] [-webkit-touch-callout:none] gshort:pb-[max(0.75rem,var(--safe-bottom))]"
     >
-      <div className="flex min-w-34 flex-col items-start gap-3 short:min-w-30 short:gap-2">
+      <div className="flex min-w-34 flex-col items-start gap-3 gshort:min-w-30 gshort:gap-2">
         <OrbitButton />
         <Joystick />
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-3 short:gap-2">
+      <div className="flex shrink-0 flex-col items-end gap-3 gshort:gap-2">
         <WarpButtons />
-        <div className="grid grid-cols-2 gap-3 short:gap-2">
+        <div className="grid grid-cols-2 gap-3 gshort:gap-2">
           <HoldButton
             icon="rollLeft"
             label={controls.touchRollLeft}
